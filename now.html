@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Now</title>
+  <style>
+* {
+  box-sizing: border-box;
+}
+body {
+  font-family: system-ui, sans-serif;
+  margin: 0;
+  min-height: 100vh;
+  line-height: 1.6;
+  color: #1f2937;
+  background: linear-gradient(135deg, #fff5f7 0%, #eef4ff 100%);
+  display: flex;
+  flex-direction: column;
+}
+nav {
+  background: #ec3750;
+  padding: 0.8rem max(1.25rem, calc((100vw - 680px) / 2));
+  display: flex;
+  gap: 0.35rem;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+  overflow-x: auto;
+}
+nav a {
+  color: white;
+  text-decoration: none;
+  font-weight: 700;
+  padding: 0.35rem 0.7rem;
+  border-radius: 8px;
+  transition: background 0.2s, transform 0.2s;
+  white-space: nowrap;
+}
+nav a:hover {
+  background: rgba(255, 255, 255, 0.25);
+  transform: translateY(-2px);
+}
+nav a.active {
+  background: rgba(255, 255, 255, 0.3);
+}
+main {
+  flex: 1;
+  width: 100%;
+  max-width: 720px;
+  margin: 2.5rem auto;
+  padding: 2.25rem;
+  background: white;
+  border-radius: 16px;
+  border: 1px solid rgba(31, 41, 55, 0.08);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+  animation: fadeUp 0.5s ease-out;
+}
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(12px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.intro {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  margin-bottom: 0.5rem;
+}
+.intro h1 {
+  margin: 0;
+}
+.avatar {
+  width: 96px;
+  height: 96px;
+  flex: 0 0 96px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #ec3750, #338eda);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: white;
+  font-family: Georgia, serif;
+  font-size: 3.25rem;
+  font-weight: 700;
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.15);
+}
+h1 {
+  color: #ec3750;
+  font-size: clamp(2.15rem, 8vw, 2.65rem);
+  line-height: 1.05;
+  margin-top: 0;
+}
+h2 {
+  color: #338eda;
+  margin-top: 0;
+}
+.eyebrow {
+  margin: 0 0 0.25rem;
+  color: #6b7280;
+  font-size: 0.78rem;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+.lead {
+  font-size: 1.15rem;
+  color: #4b5563;
+}
+.aside {
+  width: fit-content;
+  margin: 1.25rem 0 1.5rem;
+  padding: 0.35rem 0.65rem;
+  background: #fff6cc;
+  color: #6b5a12;
+  font-family: Georgia, serif;
+  font-size: 0.92rem;
+  transform: rotate(-0.5deg);
+}
+.small {
+  font-size: 0.85rem;
+  color: #6b7280;
+  margin-bottom: 0;
+}
+a {
+  color: #338eda;
+}
+.card {
+  background: #fff;
+  border-left: 6px solid #33d6a6;
+  padding: 1rem 1.25rem;
+  margin: 1rem 0;
+  border-radius: 10px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+.card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.12);
+}
+.facts {
+  margin: 0.75rem 0 1.25rem;
+  border-top: 1px solid #e5e7eb;
+}
+.facts div {
+  display: grid;
+  grid-template-columns: 110px 1fr;
+  gap: 0.75rem;
+  padding: 0.55rem 0;
+  border-bottom: 1px solid #e5e7eb;
+}
+.facts dt {
+  color: #6b7280;
+  font-size: 0.85rem;
+}
+.facts dd {
+  margin: 0;
+}
+.log {
+  margin: 0.25rem 0 0;
+  padding-left: 1.25rem;
+}
+.log li {
+  margin: 0.65rem 0;
+  padding-left: 0.15rem;
+}
+.log time {
+  display: inline-block;
+  min-width: 5.5rem;
+  color: #ec3750;
+  font-size: 0.78rem;
+  font-weight: 800;
+  text-transform: uppercase;
+}
+.plain-list {
+  padding-left: 1.2rem;
+}
+.plain-list li {
+  margin: 0.4rem 0;
+}
+.project-card {
+  position: relative;
+  border-left-color: #338eda;
+}
+.progress {
+  background: #e5e7eb;
+  border-radius: 999px;
+  height: 12px;
+  overflow: hidden;
+  margin: 0.5rem 0;
+}
+.progress-bar {
+  background: linear-gradient(90deg, #33d6a6, #338eda);
+  height: 100%;
+  border-radius: 999px;
+}
+.btn {
+  display: inline-block;
+  background: #338eda;
+  color: white;
+  padding: 0.5rem 1rem;
+  margin: 0.15rem 0.15rem 0.15rem 0;
+  border-radius: 8px;
+  text-decoration: none;
+  font-weight: bold;
+  transition: transform 0.2s;
+}
+.btn:hover {
+  transform: scale(1.04);
+}
+.btn-outline {
+  background: white;
+  color: #338eda;
+  border: 2px solid #338eda;
+}
+footer {
+  text-align: center;
+  padding: 1rem;
+  color: #6b7280;
+  font-size: 0.9rem;
+}
+footer a {
+  color: inherit;
+}
+
+@media (max-width: 640px) {
+  main {
+    width: auto;
+    margin: 1.25rem 0.75rem;
+    padding: 1.35rem;
+  }
+  .intro {
+    align-items: flex-start;
+  }
+  .avatar {
+    width: 72px;
+    height: 72px;
+    flex-basis: 72px;
+    font-size: 2.5rem;
+  }
+  .facts div {
+    grid-template-columns: 1fr;
+    gap: 0.15rem;
+  }
+  .log time {
+    display: block;
+  }
+  nav {
+    padding-left: 0.75rem;
+  }
+}
+</style>
+</head>
+<body>
+  <nav>
+    <a href="index.html">Home</a>
+    <a href="about.html">About</a>
+    <a href="projects.html">Projects</a>
+    <a href="now.html" class="active">Now</a>
+  </nav>
+  <main>
+    <p class="eyebrow">Now / December 2026</p>
+    <h1>What I'm doing lately</h1>
+    <p class="lead">This is a snapshot, not a permanent list. I’ll change it when something changes.</p>
+    <div class="card">
+      <h2>Making</h2>
+      <p>Mostly this personal site, plus small experiments in Python and the occasional Hack Club project.</p>
+    </div>
+    <div class="card">
+      <h2>Learning</h2>
+      <p>How pages are served, how HTML and CSS fit together, and which parts of a project are worth understanding instead of copying.</p>
+    </div>
+    <div class="card">
+      <h2>Trying to remember</h2>
+      <p>That a simple page that works is better than an elaborate page I never finish. Also, to save the file before refreshing.</p>
+    </div>
+  </main>
+  <footer>© 2026 Satvik · updated manually</footer>
+</body>
+</html>
